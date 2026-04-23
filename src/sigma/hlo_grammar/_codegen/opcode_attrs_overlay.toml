@@ -1,0 +1,364 @@
+# Manual overrides for auto-generated opcode_attrs.toml.
+# Overlay values win over auto-extracted values via deep_merge().
+
+# ---------------------------------------------------------------------------
+# Category overrides — semantic categories the heuristic cannot infer
+# ---------------------------------------------------------------------------
+
+[add-dependency]
+category = "system"
+
+[bitcast]
+category = "data_movement"
+
+[batch-norm-grad]
+category = "normalization"
+
+[batch-norm-inference]
+category = "normalization"
+
+[batch-norm-training]
+category = "normalization"
+
+[broadcast]
+category = "data_movement"
+
+[cholesky]
+category = "linear_algebra"
+
+[concatenate]
+category = "data_movement"
+
+[convolution]
+category = "linear_algebra"
+
+[copy]
+category = "data_movement"
+
+[copy-done]
+category = "async"
+
+[copy-start]
+category = "async"
+
+[domain]
+category = "system"
+
+[dot]
+category = "linear_algebra"
+
+[dynamic-reshape]
+category = "data_movement"
+
+[dynamic-slice]
+category = "data_movement"
+
+[dynamic-update-slice]
+category = "data_movement"
+
+[fft]
+category = "linear_algebra"
+
+# fusion and custom-call have kEmbedded call context but are system ops
+[fusion]
+category = "system"
+
+[custom-call]
+category = "system"
+
+[gather]
+category = "data_movement"
+
+[get-dimension-size]
+category = "system"
+
+[get-tuple-element]
+category = "data_movement"
+
+[map]
+category = "control_flow"
+
+[pad]
+category = "data_movement"
+
+[opt-barrier]
+category = "system"
+
+[partition-id]
+category = "system"
+
+[ragged-dot]
+category = "linear_algebra"
+
+[reduce]
+category = "reduction"
+
+[reduce-precision]
+category = "system"
+
+[reshape]
+category = "data_movement"
+
+[reduce-window]
+category = "reduction"
+
+[reverse]
+category = "data_movement"
+
+[replica-id]
+category = "system"
+
+[rng]
+category = "creation"
+
+[rng-bit-generator]
+category = "creation"
+
+[scaled-dot]
+category = "linear_algebra"
+
+[scan]
+category = "reduction"
+
+[scatter]
+category = "data_movement"
+
+[select-and-scatter]
+category = "reduction"
+
+[set-dimension-size]
+category = "system"
+
+[slice]
+category = "data_movement"
+
+[sort]
+category = "system"
+
+[topk]
+category = "system"
+
+[transpose]
+category = "data_movement"
+
+[triangular-solve]
+category = "linear_algebra"
+
+[tuple]
+category = "creation"
+
+# ---------------------------------------------------------------------------
+# Attr overrides — attrs the auto-extractor doesn't find (from C++ dimension
+# numbers, proto fields, etc.) plus required/optional corrections
+# ---------------------------------------------------------------------------
+
+# The auto-extractor marks everything optional=true. The overlay tightens
+# key attrs to required by specifying them WITHOUT optional=true.
+
+[all-gather.attrs]
+dimensions = { type = "int_tuple" }
+channel_id = { type = "int", optional = true }
+
+[all-gather-start.attrs]
+dimensions = { type = "int_tuple", optional = true }
+channel_id = { type = "int", optional = true }
+
+[all-reduce.attrs]
+to_apply = { type = "computation_ref" }
+channel_id = { type = "int", optional = true }
+use_global_device_ids = { type = "bool", optional = true }
+
+[all-reduce-start.attrs]
+to_apply = { type = "computation_ref", optional = true }
+channel_id = { type = "int", optional = true }
+
+[all-to-all.attrs]
+dimensions = { type = "int_tuple", optional = true }
+channel_id = { type = "int", optional = true }
+
+[batch-norm-grad.attrs]
+epsilon = { type = "float", optional = false }
+feature_index = { type = "int", optional = false }
+
+[batch-norm-inference.attrs]
+epsilon = { type = "float", optional = false }
+feature_index = { type = "int", optional = false }
+
+[batch-norm-training.attrs]
+epsilon = { type = "float", optional = false }
+feature_index = { type = "int", optional = false }
+
+[broadcast.attrs]
+dimensions = { type = "int_tuple" }
+
+[call.attrs]
+to_apply = { type = "computation_ref" }
+
+[cholesky.attrs]
+lower = { type = "bool", optional = true }
+
+[collective-broadcast.attrs]
+channel_id = { type = "int", optional = true }
+
+[collective-permute.attrs]
+channel_id = { type = "int", optional = true }
+
+[collective-permute-start.attrs]
+channel_id = { type = "int", optional = true }
+
+[compare.attrs]
+direction = { type = "CompareDirection" }
+compare_type = { type = "CompareType", optional = true }
+
+[concatenate.attrs]
+dimensions = { type = "int_tuple" }
+
+[conditional.attrs]
+branch_computations = { type = "string", optional = true }
+
+[convolution.attrs]
+window = { type = "WindowConfig", optional = true }
+dim_numbers = { type = "ConvDimNumbers", optional = true }
+feature_group_count = { type = "int", optional = true }
+batch_group_count = { type = "int", optional = true }
+
+[custom-call.attrs]
+custom_call_target = { type = "string" }
+api_version = { type = "string", optional = true }
+
+[dot.attrs]
+lhs_contracting_dims = { type = "int_tuple" }
+rhs_contracting_dims = { type = "int_tuple" }
+lhs_batch_dims = { type = "int_tuple", optional = true }
+rhs_batch_dims = { type = "int_tuple", optional = true }
+
+[dynamic-slice.attrs]
+dynamic_slice_sizes = { type = "int_tuple" }
+
+[fft.attrs]
+fft_type = { type = "FftType" }
+fft_length = { type = "int_tuple" }
+
+[fusion.attrs]
+kind = { type = "FusionKind" }
+calls = { type = "computation_ref" }
+
+[gather.attrs]
+offset_dims = { type = "int_tuple" }
+collapsed_slice_dims = { type = "int_tuple" }
+start_index_map = { type = "int_tuple" }
+index_vector_dim = { type = "int" }
+slice_sizes = { type = "int_tuple" }
+
+[get-dimension-size.attrs]
+dimensions = { type = "int_tuple", optional = true }
+
+[get-tuple-element.attrs]
+index = { type = "int" }
+
+[infeed.attrs]
+infeed_config = { type = "string", optional = true }
+
+[iota.attrs]
+iota_dimension = { type = "int" }
+
+[map.attrs]
+dimensions = { type = "int_tuple", optional = true }
+to_apply = { type = "computation_ref" }
+
+[outfeed.attrs]
+outfeed_config = { type = "string", optional = true }
+
+[pad.attrs]
+padding = { type = "PaddingConfig", optional = true }
+
+[parameter.attrs]
+parameter_number = { type = "int" }
+
+[recv.attrs]
+channel_id = { type = "int", optional = true }
+
+[reduce.attrs]
+dimensions = { type = "int_tuple" }
+to_apply = { type = "computation_ref" }
+
+[reduce-precision.attrs]
+exponent_bits = { type = "int", optional = false }
+mantissa_bits = { type = "int", optional = false }
+
+[reduce-scatter.attrs]
+dimensions = { type = "int_tuple" }
+to_apply = { type = "computation_ref" }
+channel_id = { type = "int", optional = true }
+
+[reduce-window.attrs]
+window = { type = "WindowConfig", optional = true }
+to_apply = { type = "computation_ref" }
+
+[reverse.attrs]
+dimensions = { type = "int_tuple" }
+
+[rng.attrs]
+distribution = { type = "RngDistribution" }
+
+[rng-bit-generator.attrs]
+algorithm = { type = "RngAlgorithm", optional = true }
+
+[scan.attrs]
+dimensions = { type = "int_tuple" }
+to_apply = { type = "computation_ref" }
+
+[scatter.attrs]
+update_window_dims = { type = "int_tuple" }
+inserted_window_dims = { type = "int_tuple" }
+scatter_dims_to_operand_dims = { type = "int_tuple" }
+index_vector_dim = { type = "int" }
+to_apply = { type = "computation_ref" }
+
+[select-and-scatter.attrs]
+select = { type = "computation_ref" }
+scatter = { type = "computation_ref" }
+
+[send.attrs]
+channel_id = { type = "int", optional = true }
+
+[set-dimension-size.attrs]
+dimensions = { type = "int_tuple", optional = true }
+
+[slice.attrs]
+slice = { type = "string", optional = true }
+
+[sort.attrs]
+dimensions = { type = "int_tuple" }
+is_stable = { type = "bool", optional = true }
+to_apply = { type = "computation_ref" }
+
+[topk.attrs]
+k = { type = "int", optional = false }
+largest = { type = "bool", optional = true }
+
+[transpose.attrs]
+dimensions = { type = "int_tuple" }
+
+[triangular-solve.attrs]
+left_side = { type = "bool", optional = true }
+lower = { type = "bool", optional = true }
+transpose_a = { type = "Transpose", optional = true }
+
+[while.attrs]
+condition = { type = "computation_ref" }
+body = { type = "computation_ref" }
+
+# ---------------------------------------------------------------------------
+# MLIR name mappings — from _fields.py:_MLIR_ATTR_NAME_MAP
+# ---------------------------------------------------------------------------
+
+[dot.mlir_names]
+lhs_contracting = "lhs_contracting_dims"
+rhs_contracting = "rhs_contracting_dims"
+lhs_batching = "lhs_batch_dims"
+rhs_batching = "rhs_batch_dims"
+
+[compare.mlir_names]
+comparison_direction = "direction"
+compare_type = "compare_type"

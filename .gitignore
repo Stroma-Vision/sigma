@@ -1,0 +1,89 @@
+# Build output
+dist/
+build/
+*.egg-info/
+*.egg
+*.whl
+
+# Docker
+*.tar
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Test / Coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Type checking
+.mypy_cache/
+.pyright/
+.basedpyright/
+
+# Linting
+.ruff_cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+!.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+!.vscode/words.txt.template
+!.vscode/words.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary
+tmp/
+.tmp/
+
+# Claude Code personal files
+.claude/settings.local.json
+.claude/memory/
+
+# Vale styles (managed by vale)
+.vale/styles/*
+!.vale/styles/.gitkeep
+
+# Pre-commit
+_typos.toml
+
+# Node (semantic-release tooling only)
+node_modules/
+
+# Documentation
+docs/_build/
+temp/
+
+.cache/
+__archive__/
+cpu_hlo_dumps/
+gpu_hlo_dumps/
+.jax-perf/
+
+# strata
+strata.html
