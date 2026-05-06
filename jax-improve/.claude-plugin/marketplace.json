@@ -1,0 +1,42 @@
+{
+  "name": "jax-improve",
+  "owner": {
+    "name": "Oguzhan Mete Ozturk"
+  },
+  "metadata": {
+    "description": "AI-native JAX performance optimization workflow for Claude Code",
+    "version": "0.2.1"
+  },
+  "plugins": [
+    {
+      "name": "jax-improve",
+      "description": "Teaches Claude Code to use jax-perf for profiling, cost attribution, structural analysis, and optimization verification",
+      "version": "0.2.1",
+      "author": {
+        "name": "Oguzhan Ozturk"
+      },
+      "source": "./",
+      "category": "performance",
+      "tags": [
+        "jax",
+        "performance",
+        "profiling",
+        "optimization",
+        "hlo",
+        "xla"
+      ],
+      "keywords": [
+        "jax",
+        "performance",
+        "optimization",
+        "profiling",
+        "hlo",
+        "xla",
+        "roofline",
+        "benchmark",
+        "gpu",
+        "claude-code"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "jax-improve",
+  "version": "0.3.0",
+  "description": "AI-native JAX performance optimization: teaches Claude Code to profile, attribute costs, analyze HLO structure, and verify optimizations with sigma jax-perf.",
+  "author": {
+    "name": "Oguzhan Mete Ozturk",
+    "email": "mete@stroma.tech"
+  },
+  "repository": "https://gitea.stroma.xyz/stroma/sigma",
+  "license": "MIT",
+  "keywords": [
+    "jax",
+    "performance",
+    "optimization",
+    "profiling",
+    "hlo",
+    "xla",
+    "gpu",
+    "claude-code"
+  ]
+}
